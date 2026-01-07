@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی فست‌فود خرمشهر - طعم جنوب ایران</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        :root {
+            --orange-primary: #FF6B35;
+            --orange-secondary: #FF9B42;
+            --orange-light: #FFB563;
+            --orange-bg: #FFF5EB;
+            --palm-green: #2E5A1C;
+            --palm-light: #4A7C2F;
+            --sand-color: #F4E4C1;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow: rgba(255, 107, 53, 0.15);
+        }
+
+        body {
+            background-color: var(--orange-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 182, 99, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 155, 66, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* هدر و لوگو */
+        header {
+            text-align: center;
+            padding: 15px 0 20px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--orange-primary), var(--orange-secondary));
+            box-shadow: 0 10px 30px var(--shadow);
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path fill="%23FFFFFF" d="M50,5 C60,5 70,15 70,25 C70,35 60,45 50,45 C40,45 30,35 30,25 C30,15 40,5 50,5 M30,60 L10,80 M70,60 L90,80"/></svg>');
+            background-size: 60px;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo h1 {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .logo .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .palm-icon {
+            font-size: 1.8rem;
+            margin: 0 10px;
+            color: var(--palm-light);
+        }
+
+        .logo-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* بخش کنترل منو */
+        .menu-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            gap: 12px;
+            background-color: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            background-color: var(--white);
+            border: 2px solid var(--orange-light);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--orange-primary);
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--orange-primary);
+            color: var(--white);
+            border-color: var(--orange-primary);
+        }
+
+        /* بخش کارت‌های منو */
+        .menu-section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--orange-primary);
+            color: var(--palm-green);
+        }
+
+        .section-title i {
+            margin-left: 12px;
+            font-size: 1.5rem;
+            color: var(--orange-primary);
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--orange-primary);
+            position: relative;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.25);
+        }
+
+        .card-header {
+            padding: 18px 18px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--palm-green);
+            margin-bottom: 4px;
+        }
+
+        .item-name-en {
+            font-size: 0.9rem;
+            color: var(--orange-primary);
+            font-weight: 600;
+        }
+
+        .item-price {
+            background-color: var(--orange-light);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 8px rgba(255, 107, 53, 0.3);
+            white-space: nowrap;
+        }
+
+        .card-body {
+            padding: 0 18px 15px;
+        }
+
+        .item-description {
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .item-sizes {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size {
+            background-color: var(--orange-bg);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--orange-primary);
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .size-price {
+            display: block;
+            font-size: 1rem;
+            margin-top: 3px;
+            color: var(--palm-green);
+        }
+
+        /* فوتر */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            border-top: 2px dashed var(--orange-light);
+            color: var(--text-light);
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--orange-primary);
+            margin-bottom: 10px;
+        }
+
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(193, 53, 132, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(193, 53, 132, 0.4);
+        }
+
+        .instagram-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* دکمه بازگشت به بالا */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--orange-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s;
+            z-index: 100;
+            border: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--palm-green);
+            transform: translateY(-3px);
+        }
+
+        /* حالت‌های مختلف صفحه */
+        @media (max-width: 768px) {
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .menu-controls {
+                padding: 12px;
+            }
+            
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .category-btn {
+                padding: 7px 14px;
+                font-size: 0.85rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.3rem;
+            }
+            
+            .item-name {
+                font-size: 1.2rem;
+            }
+            
+            .item-price {
+                font-size: 1rem;
+                padding: 3px 10px;
+            }
+            
+            .size {
+                min-width: 100px;
+                padding: 5px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .logo .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .palm-icon {
+                font-size: 1.5rem;
+            }
+            
+            .category-filter {
+                gap: 5px;
+            }
+            
+            .category-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .card-header {
+                padding: 15px 15px 8px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-price {
+                margin-top: 8px;
+                align-self: flex-start;
+            }
+            
+            .item-sizes {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .size {
+                min-width: 100%;
+            }
+            
+            .back-to-top {
+                bottom: 15px;
+                left: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* حالت چاپ */
+        @media print {
+            .menu-controls, .back-to-top, footer {
+                display: none;
+            }
+            
+            .menu-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- هدر -->
+        <header>
+            <div class="header-bg"></div>
+            <div class="logo">
+                <div class="logo-line">
+                    <span class="palm-icon">🌴</span>
+                    <h1>خرمشهر</h1>
+                    <span class="palm-icon">🌴</span>
+                </div>
+                <div class="subtitle">فست‌فود جنوبی با طعم‌های به یاد ماندنی</div>
+            </div>
+        </header>
+
+        <!-- کنترل‌های منو -->
+        <div class="menu-controls">
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">همه</button>
+                <button class="category-btn" data-category="pizza">پیتزا</button>
+                <button class="category-btn" data-category="sandwich">ساندویچ</button>
+                <button class="category-btn" data-category="falafel">فلافل</button>
+                <button class="category-btn" data-category="hotdog">هات داگ</button>
+                <button class="category-btn" data-category="appetizer">پیش‌غذا</button>
+                <button class="category-btn" data-category="main">خوراک</button>
+            </div>
+        </div>
+
+        <!-- بخش پیتزا -->
+        <section class="menu-section" data-category="pizza">
+            <div class="section-title">
+                <i class="fas fa-pizza-slice"></i>
+                <h2>پیتزا | Pizza</h2>
+            </div>
+            <div class="menu-items" id="pizza-items">
+                <!-- آیتم‌های پیتزا با جاوااسکریپت پر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- بخش ساندویچ -->
+        <section class="menu-section" data-category="sandwich">
+            <div class="section-title">
+                <i class="fas fa-burger"></i>
+                <h2>ساندویچ | Sandwich</h2>
+            </div>
+            <div class="menu-items" id="sandwich-items">
+                <!-- آیتم‌های ساندویچ با جاوااسکریپت پر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- بخش فلافل -->
+        <section class="menu-section" data-category="falafel">
+            <div class="section-title">
+                <i class="fas fa-utensils"></i>
+                <h2>فلافل و ساندویچ ویژه</h2>
+            </div>
+            <div class="menu-items" id="falafel-items">
+                <!-- آیتم‌های فلافل با جاوااسکریپت پر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- بخش هات داگ -->
+        <section class="menu-section" data-category="hotdog">
+            <div class="section-title">
+                <i class="fas fa-hotdog"></i>
+                <h2>هات داگ</h2>
+            </div>
+            <div class="menu-items" id="hotdog-items">
+                <!-- آیتم‌های هات داگ با جاوااسکریپت پر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- بخش خوراک‌ها -->
+        <section class="menu-section" data-category="main">
+            <div class="section-title">
+                <i class="fas fa-drumstick-bite"></i>
+                <h2>خوراک‌ها</h2>
+            </div>
+            <div class="menu-items" id="main-items">
+                <!-- آیتم‌های خوراک با جاوااسکریپت پر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- بخش پیش‌غذا -->
+        <section class="menu-section" data-category="appetizer">
+            <div class="section-title">
+                <i class="fas fa-apple-alt"></i>
+                <h2>پیش‌غذا | Appetizer</h2>
+            </div>
+            <div class="menu-items" id="appetizer-items">
+                <!-- آیتم‌های پیش‌غذا با جاوااسکریپت پر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- فوتر -->
+        <footer>
+            <div class="footer-logo">خرمشهر</div>
+            <p>طعم بی‌نظیر جنوب ایران</p>
+            <a href="https://instagram.com" target="_blank" class="instagram-btn">
+                <i class="fab fa-instagram"></i>
+                ما را در اینستاگرام دنبال کنید
+            </a>
+            <p style="margin-top: 20px; font-size: 0.9rem;">طراحی شده با <i class="fas fa-heart" style="color: var(--orange-primary);"></i> برای فست‌فود خرمشهر</p>
+        </footer>
+    </div>
+
+    <!-- دکمه بازگشت به بالا -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // داده‌های منو
+        const menuData = {
+            pizza: [
+                {
+                    name: "مخصوص خرمشهر",
+                    nameEn: "Special Khorramshahr",
+                    description: "گوشت اسلایس شده مزه‌دار شده + سس سیر کف + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره (خمیر ۲۶ سانت)", price: "۲۹۵" },
+                        { size: "خانواده (خمیر ۳۳ سانت)", price: "۴۸۵" }
+                    ]
+                },
+                {
+                    name: "مارگاریتا",
+                    nameEn: "Margarita",
+                    description: "گوجه اسلایس شده + سس سیر کف + قارچ بلانچ شده + ریحان تازه + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۱۶۵" },
+                        { size: "خانواده", price: "۲۰۵" }
+                    ]
+                },
+                {
+                    name: "قارچ و پنیر",
+                    nameEn: "Mushroom & Cheese",
+                    description: "قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۱۹۰" },
+                        { size: "خانواده", price: "۲۲۰" }
+                    ]
+                },
+                {
+                    name: "میکس کوچه صفا",
+                    nameEn: "Mix Kooche Safa",
+                    description: "ژامبون گوشت ۶۰٪ + گوشت گوساله گرم چرخ شده + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۲۶۵" },
+                        { size: "خانواده", price: "۴۲۵" }
+                    ]
+                },
+                {
+                    name: "میکس جزیره",
+                    nameEn: "Mix Island",
+                    description: "مرغ مرینیت شده + ژامبون مرغ ۶۰٪ + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۲۵۵" },
+                        { size: "خانواده", price: "۴۱۵" }
+                    ]
+                },
+                {
+                    name: "پیتزا مخصوص",
+                    nameEn: "Special Pizza",
+                    description: "گوشت گوساله گرم چرخ شده + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۲۸۰" },
+                        { size: "خانواده", price: "۴۴۵" }
+                    ]
+                },
+                {
+                    name: "مخلوط",
+                    nameEn: "Mix",
+                    description: "ژامبون گوشت + ژامبون مرغ ۶۰٪ + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۲۴۵" },
+                        { size: "خانواده", price: "۳۸۵" }
+                    ]
+                },
+                {
+                    name: "پپرونی",
+                    nameEn: "Pepperoni",
+                    description: "سالامی پپرونی + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۲۵۵" },
+                        { size: "خانواده", price: "۳۸۵" }
+                    ]
+                },
+                {
+                    name: "مرغ و قارچ",
+                    nameEn: "Chicken & Mushroom",
+                    description: "مرغ مرینت شده + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۲۷۵" },
+                        { size: "خانواده", price: "۳۹۵" }
+                    ]
+                },
+                {
+                    name: "رست بیف",
+                    nameEn: "Roast Beef",
+                    description: "گوشت مزه‌دار شده + قارچ بلانچ شده + فلفل دلمه‌ای + زیتون اسلایس شده + پنیر موزارلا",
+                    prices: [
+                        { size: "تک نفره", price: "۳۳۵" },
+                        { size: "خانواده", price: "۵۶۵" }
+                    ]
+                },
+                {
+                    name: "سبزیجات",
+                    nameEn: "Vegetable",
+                    description: "بادمجان سرخ شده + قارچ بلانچ شده + فلفل دلمه‌ای + نخود فرنگی + زیتون اسلایس شده",
+                    prices: [
+                        { size: "تک نفره", price: "۲۵۵" },
+                        { size: "خانواده", price: "۳۵۵" }
+                    ]
+                }
+            ],
+            sandwich: [
+                {
+                    name: "ژامبون تنوری",
+                    nameEn: "Baked Ham",
+                    description: "ژامبون ۶۰٪ + پنیر پیتزا + قارچ بلانچ شده + سس مخصوص + مخلفات",
+                    price: "۱۶۵"
+                },
+                {
+                    name: "همبرگر کلاسیک",
+                    nameEn: "Classic Hamburger",
+                    description: "۱۳۰ گرم گوشت گوساله + سس مخصوص + مخلفات",
+                    price: "۲۴۹"
+                },
+                {
+                    name: "چیز برگر",
+                    nameEn: "Cheeseburger",
+                    description: "۱۳۰ گرم گوشت گوساله + پنیر گودا + سس مخصوص + مخلفات",
+                    price: "۲۸۵"
+                },
+                {
+                    name: "ماشروم برگر",
+                    nameEn: "Mushroom Burger",
+                    description: "۱۳۰ گرم گوشت گوساله + پنیر گودا + قارچ بلانچ شده + سس مخصوص + مخلفات",
+                    price: "۲۹۵"
+                },
+                {
+                    name: "رویال برگر",
+                    nameEn: "Royal Burger",
+                    description: "۱۳۰ گرم گوشت گوساله + ۲ ورق ژامبون ۶۰٪ + قارچ بلانچ شده + پنیر گودا + سس مخصوص + مختلفات",
+                    price: "۳۰۵"
+                },
+                {
+                    name: "دبل برگر",
+                    nameEn: "Double Burger",
+                    description: "۲ عدد همبرگر ۱۳۰ گرم گوشت گوساله + پنیر گودا + سس مخصوص + مخلفات",
+                    price: "۴۱۰"
+                },
+                {
+                    name: "بیگ مگ",
+                    nameEn: "Big Mag",
+                    description: "همبرگر + مرغ تنوری + پنیر گودا + سس مخصوص + مخلفات",
+                    price: "۳۱۵"
+                },
+                {
+                    name: "ساندویچ رست بیف",
+                    nameEn: "Roast Beef Sandwich",
+                    description: "گوشت رست بیف + پنیر پیتزا + سس مخصوص + مخلفات",
+                    price: "۲۹۵"
+                },
+                {
+                    name: "ساندویچ مرغ و قارچ",
+                    nameEn: "Chicken & Mushroom Sandwich",
+                    description: "مرغ تنوری + قارچ + سس مخصوص + مخلفات",
+                    price: "۲۵۵"
+                },
+                {
+                    name: "ساندویچ مرغ و قارچ با پنیر",
+                    nameEn: "Chicken & Mushroom with Cheese Sandwich",
+                    description: "مرغ تنوری + قارچ + پنیر پیتزا + سس مخصوص + مخلفات",
+                    price: "۲۷۵"
+                },
+                {
+                    name: "ساندویچ یونانی",
+                    nameEn: "Greek Sandwich",
+                    description: "گوشت رست بیف + مرغ تنوری + قارچ + سس مخصوص + مخلفات",
+                    price: "۲۸۵"
+                },
+                {
+                    name: "ساندویچ پیتزایی",
+                    nameEn: "Pizza Sandwich",
+                    description: "یک عدد سمبوسه پیتزایی + مخلفات + سس مخصوص",
+                    price: "۹۵"
+                },
+                {
+                    name: "ساندویچ ماهی جنوب",
+                    nameEn: "Southern Fish Sandwich",
+                    description: "ماهی مزه‌دار شده + مخلفات + سس مخصوص",
+                    price: "۳۸۵"
+                }
+            ],
+            falafel: [
+                {
+                    name: "فلافل خرمشهر ۵۵",
+                    nameEn: "Khorramshahr Falafel 55",
+                    description: "۵ قرص فلافل + سس مخصوص + مخلفات",
+                    price: "۹۵"
+                },
+                {
+                    name: "کا فلافل",
+                    nameEn: "Ka Falafel",
+                    description: "۵ قرص فلافل + قارچ بلانچ‌شده + پنیر پیتزا + سس مخصوص + مخلفات",
+                    price: "۱۳۵"
+                },
+                {
+                    name: "فلافل گرم بندر",
+                    nameEn: "Warm Port Falafel",
+                    description: "۵ قرص فلافل + سوسیس بندری + سس مخصوص + مخلفات",
+                    price: "۱۴۵"
+                },
+                {
+                    name: "فلافل کارون",
+                    nameEn: "Karun Falafel",
+                    description: "۵ قرص فلافل + ژامبون ۶۰٪ + پنیر پیتزا + سس مخصوص + مخلفات",
+                    price: "۱۳۵"
+                },
+                {
+                    name: "بندری بی‌ادا",
+                    nameEn: "Port Special",
+                    description: "سوسیس بندری + سس مخصوص + مخلفات",
+                    price: "۱۰۵"
+                },
+                {
+                    name: "لنگر پاتوق",
+                    nameEn: "Anchor Hangout",
+                    description: "سوسیس بندری + قارچ بلانچ‌شده + پنیر پیتزا + سس مخصوص + مخلفات",
+                    price: "۱۴۰"
+                },
+                {
+                    name: "سه راه خفن",
+                    nameEn: "Three Way Awesome",
+                    description: "سوسیس بندری + ژامبون ۶۰٪ + پنیر پیتزا + سس مخصوص + مخلفات",
+                    price: "۱۴۵"
+                }
+            ],
+            hotdog: [
+                {
+                    name: "هات داگ کلاسیک",
+                    nameEn: "Classic Hot Dog",
+                    description: "هات داگ ۷۰٪ + سس مخصوص + مخلفات",
+                    price: "۱۳۰"
+                },
+                {
+                    name: "هات داگ پنیری",
+                    nameEn: "Cheesy Hot Dog",
+                    description: "هات داگ ۷۰٪ + پنیر گودا + سس مخصوص + مخلفات",
+                    price: "۱۴۵"
+                },
+                {
+                    name: "هات داگ مخصوص",
+                    nameEn: "Special Hot Dog",
+                    description: "هات داگ ۷۰٪ + ژامبون ۶۰٪ + پنیر پیتزا + قارچ بلانچ‌شده + چیپس خلالی + سس مخصوص",
+                    price: "۱۷۵"
+                },
+                {
+                    name: "ساندویچ سرد",
+                    nameEn: "Cold Sandwich",
+                    description: "ژامبون ۶۰٪ + سس مخصوص + مخلفات",
+                    price: "۱۴۵"
+                },
+                {
+                    name: "دو پیازه میگو",
+                    nameEn: "Double Onion Shrimp",
+                    description: "میگو مزه‌دار شده + سس مخصوص + مخلفات",
+                    price: "۴۸۵"
+                }
+            ],
+            main: [
+                {
+                    name: "فلافل دوکفه",
+                    nameEn: "Two-Sided Falafel",
+                    description: "۱۰ قرص فلافل + پنیر پیتزا + سیب‌زمینی خلالی + سس مخصوص + مخلفات",
+                    price: "۱۵۵"
+                },
+                {
+                    name: "آتیش دوکفه",
+                    nameEn: "Two-Sided Fire",
+                    description: "دوبل سوسیس بندری + دوبل پنیر پیتزا + چیپس خلالی + سس مخصوص + مخلفات",
+                    price: "۱۶۵"
+                },
+                {
+                    name: "سینی لقمه جنوب",
+                    nameEn: "Southern Bite Tray",
+                    description: "۱۰ قرص فلافل + ۲ عدد سمبوسه سیب زمینی + ۲ عدد سمبوسه پیتزایی + ۲ عدد کبه + سیب‌زمینی سرخ‌شده + سس مخصوص",
+                    price: "۴۳۰"
+                },
+                {
+                    name: "خوراک مرغ باربیکیو",
+                    nameEn: "Barbecue Chicken Dish",
+                    description: "یک لایه سیب‌زمینی سرخ‌شده + یک لایه مرغ گریل + پنیر پیتزا + قارچ اسلایس‌شده + فلفل دلمه‌ای + سس مخصوص",
+                    price: "۲۷۵"
+                },
+                {
+                    name: "خوراک رست بیف",
+                    nameEn: "Roast Beef Dish",
+                    description: "یک لایه سیب‌زمینی سرخ‌شده + یک لایه گوشت رست بیف مزه‌دار شده + پنیر پیتزا + قارچ اسلایس‌شده",
+                    price: "۲۹۵"
+                },
+                {
+                    name: "چیکن استریپس",
+                    nameEn: "Chicken Strips",
+                    description: "سه تیکه مرغ سوخاری + سیب‌زمینی سرخ‌شده + سس مخصوص",
+                    price: "۲۸۵"
+                }
+            ],
+            appetizer: [
+                {
+                    name: "سمبوسه ساده خرمشهر",
+                    nameEn: "Simple Khorramshahr Samosa",
+                    description: "سیب‌زمینی + تره + سس مخصوص",
+                    price: "۳۵"
+                },
+                {
+                    name: "سمبوسه پیتزایی خرمشهر",
+                    nameEn: "Pizza Samosa Khorramshahr",
+                    description: "کالباس + ژامبون + فلفل دلمه‌ای + پنیر پیتزا + سس مخصوص",
+                    price: "۶۵"
+                },
+                {
+                    name: "نان سیر",
+                    nameEn: "Garlic Bread",
+                    description: "",
+                    price: "۱۸۰"
+                },
+                {
+                    name: "سیب‌زمینی سرخ‌شده",
+                    nameEn: "French Fries",
+                    description: "۳۰۰ گرم فرنج فرایس",
+                    price: "۱۲۵"
+                },
+                {
+                    name: "سیب‌زمینی سوخاری",
+                    nameEn: "Fried Potatoes",
+                    description: "",
+                    price: "۱۳۵"
+                },
+                {
+                    name: "بشقاب داغ",
+                    nameEn: "Hot Plate",
+                    description: "ژامبون + قارچ + فلفل دلمه‌ای + پنیر پیتزا",
+                    price: "۱۸۵"
+                },
+                {
+                    name: "هات چیپس",
+                    nameEn: "Hot Chips",
+                    description: "چیپس ورقه‌ای + ژامبون + پنیر پیتزا + قارچ + فلفل دلمه‌ای + سس مخصوص",
+                    price: "۱۸۵"
+                },
+                {
+                    name: "شوربا (سوپ)",
+                    nameEn: "Soup",
+                    description: "",
+                    price: "۱۳۰"
+                },
+                {
+                    name: "کبه عربی",
+                    nameEn: "Arabic Kebab",
+                    description: "برنج عنبر‌بو + گوشت چرخ‌کرده + لپه + زرشک + جعفری + سس مخصوص (۳ عدد کبه)",
+                    price: "۱۵۵"
+                },
+                {
+                    name: "سالاد سزار",
+                    nameEn: "Caesar Salad",
+                    description: "کاهو + مرغ سوخاری + نان تست طعم‌دار شده + پنیر پارمسان + گوجه گیلاسی + زیتون اسلایس‌شده + سس مخصوص",
+                    price: "۲۴۵"
+                },
+                {
+                    name: "سالاد مخصوص کوچه خرمشهر",
+                    nameEn: "Special Khorramshahr Alley Salad",
+                    description: "کاهو + خیار + گوجه گیلاسی + لوبیاچیتی + نخود فرنگی + زیتون اسلایس‌شده + هویج رنده شده + ژامبون + سس مخصوص",
+                    price: "۱۸۵"
+                },
+                {
+                    name: "پیاز سوخاری",
+                    nameEn: "Fried Onion",
+                    description: "",
+                    price: "۱۴۵"
+                }
+            ]
+        };
+
+        // تابع برای تولید کارت منو
+        function createMenuCard(item, category) {
+            if (category === 'pizza') {
+                // برای پیتزا که دو قیمت دارد
+                return `
+                    <div class="menu-card">
+                        <div class="card-header">
+                            <div>
+                                <div class="item-name">${item.name}</div>
+                                <div class="item-name-en">${item.nameEn}</div>
+                            </div>
+                            <div class="item-price">${item.prices[0].price} هزار تومان</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="item-description">${item.description}</div>
+                            <div class="item-sizes">
+                                ${item.prices.map(price => `
+                                    <div class="size">
+                                        ${price.size}
+                                        <span class="size-price">${price.price} هزار تومان</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // برای سایر موارد که یک قیمت دارند
+                return `
+                    <div class="menu-card">
+                        <div class="card-header">
+                            <div>
+                                <div class="item-name">${item.name}</div>
+                                <div class="item-name-en">${item.nameEn}</div>
+                            </div>
+                            <div class="item-price">${item.price} هزار تومان</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="item-description">${item.description}</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // پر کردن منو با داده‌ها
+        function populateMenu() {
+            for (const category in menuData) {
+                const container = document.getElementById(`${category}-items`);
+                if (container) {
+                    container.innerHTML = menuData[category].map(item => createMenuCard(item, category)).join('');
+                }
+            }
+        }
+
+        // فیلتر کردن بر اساس دسته‌بندی
+        function setupCategoryFilter() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const menuSections = document.querySelectorAll('.menu-section');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // حذف کلاس active از همه دکمه‌ها
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // افزودن کلاس active به دکمه کلیک شده
+                    button.classList.add('active');
+
+                    const category = button.getAttribute('data-category');
+
+                    // نمایش/مخفی کردن بخش‌ها
+                    menuSections.forEach(section => {
+                        if (category === 'all' || section.getAttribute('data-category') === category) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+
+                    // اسکرول به بالا هنگام تغییر دسته
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+
+        // دکمه بازگشت به بالا
+        function setupBackToTop() {
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // راه‌اندازی اولیه
+        document.addEventListener('DOMContentLoaded', () => {
+            populateMenu();
+            setupCategoryFilter();
+            setupBackToTop();
+            
+            // انیمیشن برای کارت‌ها
+            const menuCards = document.querySelectorAll('.menu-card');
+            menuCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.05}s`;
+            });
+        });
+    </script>
+</body>
+</html>
